@@ -9,23 +9,19 @@ const http = require("http");
 
 const server = http.createServer((req, res) => {
 
-    if (req.url == "/") {
-        res.write("Home Page");
-        res.end();
-    }
+    console.log("Request URL:", req.url);
+    console.log("Request Method:", req.method);
 
-    else if (req.url == "/about") {
-        res.write("About Page");
-        res.end();
-    }
+    // Status code and headers
+    res.writeHead(200, {
+        "Content-Type": "text/plain",
+        "X-Student": "Ayush"
+    });
 
-    else {
-        res.write("Page Not Found");
-        res.end();
-    }
-
+    res.end("Hello World");
 });
 
-server.listen(8000);
-
-console.log("Server started on port 3000");
+server.listen(3000, () => {
+    console.log("Server started");
+    console.log("Open http://localhost:3000");
+});
