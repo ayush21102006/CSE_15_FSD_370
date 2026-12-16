@@ -1,8 +1,6 @@
 const express = require("express");
 const { graphqlHTTP } = require("express-graphql");
 const { buildSchema } = require("graphql");
-
-// GraphQL schema
 const schema = buildSchema(`
   type User {
     id: ID!
@@ -18,7 +16,7 @@ const schema = buildSchema(`
 
 // Sample data
 const users = [
-  { id: "7", name: "ayz", email: "ayz@example.com" },
+  { id: "7", name: "ayz", email: "pqr@example.com" },
   { id: "8", name: "abc", email: "abc@example.com" },
 ];
 
